@@ -30,10 +30,6 @@ The role indicates which responsibility you need to take as the agent.
 | Implementor | [implementor.md](references/roles/implementor.md) | Implements assigned changes in a repository worktree. | Implementor -> Coordinator |
 | Reviewer | [reviewer.md](references/roles/reviewer.md) | Reviews assigned artifacts or code and reports findings. | Reviewer -> Coordinator |
 
-## Controls
-
-The original Herdr skill is available as the `herdr` skill or through `herdr --skill`.
-
 ## Loops
 
 Loops indicate how to handle certain steps within the lifecycle of implementing a feature.
@@ -51,7 +47,18 @@ Loops indicate how to handle certain steps within the lifecycle of implementing 
 1. Intake routes the request to a Coordinator in a new or applicable workspace.
 2. Coordinator and Researcher complete the [research approval loop](references/loops/research-approval.md).
 3. After approval, Speccer creates the requested artifacts; Coordinator runs the [spec self-review loop](references/loops/spec-self-review.md) and [spec user-approval loop](references/loops/spec-user-approval.md).
-4. After spec approval, Scafolder prepares the workspace. Implementors work in assigned repo worktrees, with Reviewers scoped to each worktree and the full workspace. Coordinator runs the [implementation self-review loop](references/loops/implementation-self-review.md) and [implementation user-approval loop](references/loops/implementation-user-approval.md).
-5. Coordinator reports the approved result and remaining risks.
+4. After spec approval, Scafolder prepares the workspace. When Scafolder is completed, coordinator closes Speccer agent and pane. 
+5. Implementors work in assigned repo worktrees, with Reviewers scoped to each worktree and the full workspace. Coordinator runs the [implementation self-review loop](references/loops/implementation-self-review.md) and [implementation user-approval loop](references/loops/implementation-user-approval.md).
+6. Coordinator reports the approved result and remaining risks.
 
 The role profiles define responsibilities and handoffs. Each loop reference defines its participants, steps, return path, and completion condition.
+
+## Controls
+
+The original Herdr skill is available as the `herdr` skill or through `herdr --skill`.
+
+## Communication between agents
+
+Don't rely on reading the terminal output for; Instead, use a shared space where your agents have access have to in order to communicate between them.
+- When creating the communication handoff, use the `writing-for-agents` and `handoff` skill.
+- If you are not a coordinator, your output is not supposed to be read by an user. Print the absolute file path instead for the following agent.
