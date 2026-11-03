@@ -19,10 +19,11 @@ Use when asked to create an Azure Repos pull request.
    az repos pr create --repository <repository> \
      --source-branch <source-branch> --target-branch <target-branch> \
      --title "<title>" --description "<description>" \
-     --org <organization-url> --project <project> --output json
+     --org <organization-url> --project <project> \
+     --transition-work-items false --output json
    ```
 
-   Append `--draft true` only when the user explicitly requested a draft. Work-item linking and reviewer changes are separate workflows. Do not enable auto-complete, transition work items, delete the source branch, or bypass policies unless each was explicitly requested and authorized.
+   Append `--draft true` only when the user explicitly requested a draft. Keep `--transition-work-items false` unless the user specifically requested Azure DevOps's automatic next-state transition when the PR completes. For an exact requested work-item state or board column, keep this flag false and use the separate [item state workflow](../boards/update-item-state.md). Work-item linking and reviewer changes are separate workflows. Do not enable auto-complete, delete the source branch, or bypass policies unless each was explicitly requested and authorized.
 4. Capture the PR ID and URL, then inspect it to verify repository, branches, title, description, and status.
 
 Done when the intended active PR exists and its details are verified. Report the PR ID/URL and any required checks still pending.
