@@ -1,5 +1,5 @@
 ---
-name: typescript-code-style
+name: ts-code-style
 description: Use when writing or refactoring TypeScript code for browser or Node.js runtimes
 ---
 

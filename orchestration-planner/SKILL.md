@@ -1,6 +1,6 @@
 ---
-name: orchestration-planning
-Description: Use when planning an execution topology for a set of requested outcomes, in order to maximize parallelism, minimize coordination, and avoid write conflicts.
+name: orchestration-planner
+description: Use when planning an execution topology for a set of requested outcomes, in order to maximize parallelism, minimize coordination, and avoid write conflicts.
 ---
 
 # Orchestration Planning

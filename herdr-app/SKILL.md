@@ -1,5 +1,5 @@
 ---
-name: herdr-workflow
+name: herdr-app
 description: Use when user is working within the Herdr application
 ---
 

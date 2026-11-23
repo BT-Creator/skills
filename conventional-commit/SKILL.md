@@ -1,5 +1,5 @@
 ---
-name: conventional-commits
+name: conventional-commit
 description: Use when writing or reviewing commit messages in a repo that uses conventional commits
 ---
 
